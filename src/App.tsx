@@ -151,7 +151,7 @@ export default function App() {
   const [loginSuccessMsg, setLoginSuccessMsg] = useState('');
 
   const currentEmail = studentSession?.email || studentSession?.contact || '';
-  const isOwner = currentEmail.toLowerCase() === 'sabarimeiyappan594@gmail.com';
+  const isOwner = currentEmail.toLowerCase() === 'sabarimeiyappan594@gmail.com' || currentEmail.toLowerCase() === 'saabrimeiyappan.m2026@vvitsttudent.ac.in';
   const [isOwnerTelemetryOpen, setIsOwnerTelemetryOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<'dashboard' | 'assessment' | 'feedback'>('dashboard');
 
@@ -227,7 +227,6 @@ export default function App() {
     setTimeout(() => setToast(null), 4000);
   };
 
-  // EXAM TIMER ALERTS (7.5 mins, 2 mins, last 30 secs)
   useEffect(() => {
     if (appMode === 'exam' && isExamTimerRunning && !isExamSubmitted) {
       if (examTimeRemaining === 450) { 
@@ -314,7 +313,7 @@ export default function App() {
       return;
     }
 
-    if (cleanEmail === 'sabarimeiyappan594@gmail.com') {
+    if (cleanEmail === 'sabarimeiyappan594@gmail.com' || cleanEmail === 'saabrimeiyappan.m2026@vvitsttudent.ac.in') {
       setOtpSent(true);
       setLoginSuccessMsg('Owner Security Verification. Enter Master PIN.');
       return;
@@ -339,7 +338,7 @@ export default function App() {
     const cleanEmail = loginEmail.trim().toLowerCase();
     const timeNow = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-    if (cleanEmail === 'sabarimeiyappan594@gmail.com') {
+    if (cleanEmail === 'sabarimeiyappan594@gmail.com' || cleanEmail === 'saabrimeiyappan.m2026@vvitsttudent.ac.in') {
       if (loginOtpOrPin.trim() === '2026') {
         const session: any = {
           name: 'Sabari Meiyappan M',
@@ -817,7 +816,7 @@ export default function App() {
   };
 
   if (!studentSession) {
-    const isOwnerEmailInput = loginEmail.trim().toLowerCase() === 'sabarimeiyappan594@gmail.com';
+    const isOwnerEmailInput = loginEmail.trim().toLowerCase() === 'sabarimeiyappan594@gmail.com' || loginEmail.trim().toLowerCase() === 'saabrimeiyappan.m2026@vvitsttudent.ac.in';
     return (
       <div className="min-h-screen bg-[#070b14] flex flex-col items-center justify-center p-4 text-slate-100 font-sans selection:bg-emerald-500/30 overflow-y-auto">
         <div className="fixed top-[-10%] left-[-10%] w-[450px] h-[450px] bg-emerald-600/10 rounded-full blur-[140px] pointer-events-none" />
@@ -1196,7 +1195,7 @@ export default function App() {
               </span>
               <span className="hidden sm:inline text-slate-300 font-medium">{currentSubject} • {currentTopic}</span>
             </div>
-            
+             
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2 bg-rose-600/20 border border-rose-500/50 px-4 py-1.5 rounded-2xl text-rose-300 font-mono font-black text-base tracking-widest shadow-inner animate-pulse">
                 <Clock className="w-4 h-4 text-rose-400 animate-spin" />
@@ -1559,7 +1558,7 @@ export default function App() {
       <footer className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-12 py-6 text-center text-xs text-slate-500 font-mono">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2 font-semibold text-slate-700 dark:text-slate-300"><span className="w-2 h-2 rounded-full bg-emerald-500"></span><span>© 2026 NEET Mastery Platform — Built by Sabari Meiyappan M (VIT Vellore). All platform rights reserved.</span></div>
-          <div className="text-slate-400">Complete NCERT Class 11 &amp; Class 12 Official Syllabus • Physics, Chemistry, Botany, Zoology</div>
+          <div className="text-slate-400">Complete NCERT Class 11 & Class 12 Official Syllabus • Physics, Chemistry, Botany, Zoology</div>
         </div>
       </footer>
     </div>
