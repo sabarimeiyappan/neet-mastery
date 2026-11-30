@@ -1,0 +1,85 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+    // Admin = a document exists at /admins/{uid}. Create it manually in the Firebase console.
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // Admin marker docs: a user may only check their own; nobody can write from the client.
+    match /admins/{uid} {
+      allow get: if isSelf(uid);
+      allow list, write: if false;
+    }
+
+    match /users/{uid} {
+      allow get: if isSelf(uid) || isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isSelf(uid)
+        && request.resource.data.keys().hasOnly([
+          'name','email','createdAt','lastLoginAt','lastSeenAt','loginCount',
+          'totalMinutes','testsTaken','lastSubject','lastScore','lastAccuracy'])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 100;
+
+      allow update: if isSelf(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'name','lastLoginAt','lastSeenAt','lastLogoutAt','loginCount',
+          'totalMinutes','testsTaken','lastSubject','lastScore','lastAccuracy']);
+
+      allow delete: if isAdmin();
+
+      match /attempts/{attemptId} {
+        allow read: if isSelf(uid) || isAdmin();
+        allow create: if isSelf(uid)
+          && request.resource.data.keys().hasOnly([
+            'subject','chapter','score','totalScore','accuracy','correct','wrong',
+            'skipped','timeSpentSeconds','weakAreas','actionTips','createdAt'])
+          && request.resource.data.score is number
+          && request.resource.data.weakAreas.size() <= 5
+          && request.resource.data.actionTips.size() <= 5;
+        allow update, delete: if false;
+      }
+    }
+
+    match /feedback/{uid} {
+      allow read: if isSelf(uid) || isAdmin();
+
+      allow create: if isSelf(uid)
+        && request.resource.data.keys().hasOnly(['uid','name','email','message','createdAt','updatedAt'])
+        && request.resource.data.uid == uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 1000;
+
+      // The student can edit only the message; only an admin can write the reply.
+      allow update: if (isSelf(uid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['message','updatedAt','name'])
+          && request.resource.data.message is string
+          && request.resource.data.message.size() > 0
+          && request.resource.data.message.size() <= 1000)
+        || (isAdmin()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reply','repliedAt'])
+          && request.resource.data.reply is string
+          && request.resource.data.reply.size() <= 1000);
+
+      allow delete: if isAdmin();
+    }
+
+    // Global announcement + maintenance flag
+    match /appConfig/{docId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+  }
+}

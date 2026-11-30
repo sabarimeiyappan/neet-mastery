@@ -1,273 +1,73 @@
-import React from 'react';
-import { 
-  BookOpen, 
-  Clock, 
-  Award, 
-  FileCode, 
-  Bookmark, 
-  CheckCircle2, 
-  Sparkles, 
-  User, 
-  LogOut, 
-  Crown,
-  Volume2,
-  VolumeX,
-  Sun,
-  Moon,
-  ShieldCheck
+import {
+  BookOpen, CheckCircle2, Clock, FileText, Home, LogOut, MessageSquare, Moon, Stethoscope, Sun,
 } from 'lucide-react';
-import { AppMode, NEETSubject } from '../types/neet';
-import { StudentSession } from './EntryLockScreen';
-import { MedicalCaduceusLogo } from './MedicalCaduceusLogo';
+import type { AppMode, NEETSubject } from '../types/neet';
+import type { Tab } from '../types/app';
+import { formatTime } from '../utils/format';
 
 interface HeaderProps {
-  currentMode: AppMode;
-  setMode: (mode: AppMode) => void;
-  subject: NEETSubject | string;
-  topic: string;
-  totalQuestions: number;
-  bookmarkedCount: number;
-  timeRemaining?: number;
-  onOpenJson: () => void;
-  student?: StudentSession | null;
-  onLogout?: () => void;
-  isDarkMode?: boolean;
-  onToggleDarkMode?: () => void;
-  isSoundEnabled?: boolean;
-  onToggleSound?: () => void;
+  activeTab: Tab;
+  appMode: AppMode;
+  isDark: boolean;
+  onNavigate: (tab: Tab) => void;
+  onOpenChapterModal: (subject: NEETSubject, mode: 'practice' | 'exam') => void;
+  onToggleDark: () => void;
+  onSignOut: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({
-  currentMode,
-  setMode,
-  subject,
-  topic,
-  totalQuestions,
-  bookmarkedCount,
-  timeRemaining,
-  onOpenJson,
-  student,
-  onLogout,
-  isDarkMode = false,
-  onToggleDarkMode,
-  isSoundEnabled = true,
-  onToggleSound,
-}) => {
-  const formatTime = (seconds: number) => {
-    const hours = Math.floor(seconds / 3600);
-    const mins = Math.floor((seconds % 3600) / 60);
-    const secs = seconds % 60;
-    if (hours > 0) {
-      return `${hours.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-    }
-    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-  };
-
-  const getSubjectColor = (subj: string) => {
-    switch (subj) {
-      case 'Botany':
-        return 'bg-emerald-500/10 text-emerald-700 border-emerald-300';
-      case 'Zoology':
-        return 'bg-rose-500/10 text-rose-700 border-rose-300';
-      case 'Physics':
-        return 'bg-sky-500/10 text-sky-700 border-sky-300';
-      case 'Chemistry':
-        return 'bg-amber-500/10 text-amber-700 border-amber-300';
-      default:
-        return 'bg-teal-500/10 text-teal-700 border-teal-300';
-    }
-  };
+export function Header({ activeTab, appMode, isDark, onNavigate, onOpenChapterModal, onToggleDark, onSignOut }: HeaderProps) {
+  const tabBtn = (active: boolean) =>
+    `px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${active ? 'bg-emerald-600 text-white shadow-md' : 'text-slate-300 hover:bg-slate-800'}`;
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs transition-colors">
+    <header className="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-xl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20 gap-3">
-          {/* Logo & Official Medical Caduceus Identity */}
-          <div className="flex items-center gap-3 shrink-0">
-            <MedicalCaduceusLogo className="w-10 h-10 sm:w-12 sm:h-12" />
-            <div>
-              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <span className="text-base sm:text-lg lg:text-xl font-black tracking-tight text-slate-900">
-                  NEET <span className="text-emerald-600">Mastery</span>
-                </span>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300">
-                  <ShieldCheck className="w-3 h-3 text-emerald-700" />
-                  <span>NTA Standard CBT • 100% NCERT Verified</span>
-                </span>
+        <div className="flex flex-col md:flex-row items-center justify-between py-3 md:h-20 gap-3">
+          <div className="flex items-center gap-3 min-w-0 cursor-pointer" onClick={() => onNavigate('dashboard')}>
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-400 p-[1.5px] shadow-lg shadow-emerald-500/25 shrink-0">
+              <div className="w-full h-full bg-slate-950 rounded-[14.5px] flex items-center justify-center text-emerald-400"><Stethoscope className="w-5 h-5 sm:w-6 sm:h-6" /></div>
+            </div>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <span className="font-extrabold text-lg sm:text-xl tracking-tight text-white">NEET <span className="text-emerald-500">Mastery</span></span>
+                <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-md"><CheckCircle2 className="w-3 h-3" />NTA Standard CBT</span>
               </div>
-              <p className="text-[11px] text-slate-500 hidden md:block">
-                Authentic Medical Entrance Simulation • Stethoscope &amp; DNA Line-Grounded System
-              </p>
+              <div className="text-[11px] sm:text-xs text-slate-400 font-medium">Standardized Medical CBT Simulation</div>
             </div>
           </div>
 
-          {/* Active Context Banner */}
-          <div className="hidden xl:flex items-center gap-2">
-            <span className={`px-2.5 py-1 rounded-lg text-xs font-bold border ${getSubjectColor(subject)}`}>
-              {subject}
-            </span>
-            <span className="text-xs font-semibold text-slate-600 max-w-xs truncate bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">
-              {topic}
-            </span>
-            <span className="text-xs font-semibold text-slate-500 bg-slate-50 px-2 py-1 rounded-md border border-slate-200">
-              {totalQuestions} MCQs
-            </span>
-          </div>
-
-          {/* Action Navigation & Accessibility Controls */}
-          <div className="flex items-center gap-1 sm:gap-2">
-            {/* 15:00 Timer in Exam Mode */}
-            {currentMode === 'exam' && timeRemaining !== undefined && (
-              <div 
-                className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl font-mono text-xs sm:text-sm font-extrabold border shadow-2xs ${
-                  timeRemaining < 120 
-                    ? 'bg-rose-50 text-rose-700 border-rose-300 animate-pulse' 
-                    : 'bg-amber-50 text-amber-900 border-amber-300'
-                }`}
-                title="Strict NTA 15:00 Timer (15 Questions / 15 Minutes / 60 Marks)"
-              >
-                <Clock className="w-4 h-4 text-amber-600 shrink-0" />
-                <span className="hidden sm:inline text-[11px] font-sans font-bold text-amber-700">Exam:</span>
-                <span>{formatTime(timeRemaining)}</span>
-              </div>
-            )}
-
-            {/* Practice Mode Tab */}
-            <button
-              onClick={() => setMode('practice')}
-              className={`px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer ${
-                currentMode === 'practice'
-                  ? 'bg-emerald-600 text-white shadow-xs'
-                  : 'text-slate-600 hover:bg-slate-100'
-              }`}
-              title="Practice Mode: Learn with instant NCERT explanations (Questions 1 to 15)"
-            >
-              <BookOpen className="w-4 h-4" />
-              <span className="hidden md:inline">Practice (1–15)</span>
-              <span className="md:hidden">Learn</span>
-            </button>
-
-            {/* Exam Mode Tab */}
-            <button
-              onClick={() => setMode('exam')}
-              className={`px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer ${
-                currentMode === 'exam'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-slate-600 hover:bg-slate-100'
-              }`}
-              title="Exam Mode: 15-Minute Timed Mock with NEET OMR Sheet (Unseen Questions 16 to 30)"
-            >
-              <Award className="w-4 h-4" />
-              <span className="hidden md:inline">Exam Mock (16–30)</span>
-              <span className="md:hidden">Mock</span>
-            </button>
-
-            {/* NCERT Pages Citation Tab */}
-            <button
-              onClick={() => setMode('ncert_map')}
-              className={`px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer ${
-                currentMode === 'ncert_map'
-                  ? 'bg-teal-600 text-white shadow-xs'
-                  : 'text-slate-600 hover:bg-slate-100'
-              }`}
-              title="View all verified NCERT textbook page citations"
-            >
-              <CheckCircle2 className="w-4 h-4" />
-              <span className="hidden lg:inline">NCERT Pages</span>
-            </button>
-
-            {/* Mistakes & Bookmarks Notebook */}
-            <button
-              onClick={() => setMode('mistakes')}
-              className={`px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer ${
-                currentMode === 'mistakes'
-                  ? 'bg-amber-600 text-white shadow-xs'
-                  : 'text-slate-600 hover:bg-slate-100'
-              }`}
-              title="Mistake & Bookmarks Notebook"
-            >
-              <Bookmark className="w-4 h-4" />
-              <span className="hidden lg:inline">Notebook</span>
-              {bookmarkedCount > 0 && (
-                <span className="w-4 h-4 rounded-full bg-amber-500 text-white text-[10px] flex items-center justify-center font-bold">
-                  {bookmarkedCount}
-                </span>
-              )}
-            </button>
-
-            {/* JSON Export */}
-            <button
-              onClick={onOpenJson}
-              className="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
-              title="View & Export strict JSON format requested"
-            >
-              <FileCode className="w-4 h-4 text-emerald-400" />
-              <span>JSON</span>
-            </button>
-
-            {/* Accessibility Controls: Sound & Dark Mode */}
-            <div className="flex items-center gap-1 pl-1.5 border-l border-slate-200">
-              {onToggleSound && (
-                <button
-                  onClick={onToggleSound}
-                  className={`p-1.5 sm:p-2 rounded-xl border transition-all cursor-pointer ${
-                    isSoundEnabled
-                      ? 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'
-                      : 'bg-slate-100 text-slate-400 border-slate-200 hover:bg-slate-200'
-                  }`}
-                  title={isSoundEnabled ? 'Audio Cues: Enabled (OMR Click & 2-Min Chime)' : 'Audio Cues: Muted'}
-                >
-                  {isSoundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
-                </button>
-              )}
-
-              {onToggleDarkMode && (
-                <button
-                  onClick={onToggleDarkMode}
-                  className="p-1.5 sm:p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-all cursor-pointer"
-                  title={isDarkMode ? 'Switch to Light Theme' : 'Eye-Saver / Dark Study Mode'}
-                >
-                  {isDarkMode ? <Sun className="w-4 h-4 text-amber-500" /> : <Moon className="w-4 h-4 text-slate-600" />}
-                </button>
-              )}
-            </div>
-
-            {/* Candidate Session Pill & Logout */}
-            {student && (
-              <div className="flex items-center gap-1.5 pl-1.5 border-l border-slate-200">
-                {student.isOwner || student.contact?.toLowerCase() === 'sabarimeiyappan594@gmail.com' ? (
-                  <div 
-                    className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-50 border border-amber-300 text-xs font-black text-amber-950 shadow-2xs"
-                    title="Sabari Meiyappan M (VIT Vellore) — Platform Owner & Lead Developer"
-                  >
-                    <Crown className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                    <span className="hidden sm:inline">Sabari Meiyappan M (VIT Vellore)</span>
-                    <span className="sm:hidden">Owner</span>
-                    <span className="text-[10px] bg-amber-200 text-amber-900 px-1.5 py-0.2 rounded-md font-extrabold uppercase">Lead Dev</span>
-                  </div>
-                ) : (
-                  <div 
-                    className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-800"
-                    title={`Logged in as ${student.name} (${student.contact})`}
-                  >
-                    <User className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span className="max-w-[80px] sm:max-w-[120px] truncate">{student.name}</span>
-                  </div>
-                )}
-                {onLogout && (
-                  <button
-                    onClick={onLogout}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
-                    title="Sign Out / Switch Candidate"
-                  >
-                    <LogOut className="w-4 h-4" />
-                  </button>
-                )}
-              </div>
-            )}
-          </div>
+          <nav className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            <button onClick={() => onNavigate('dashboard')} className={tabBtn(activeTab === 'dashboard')}><Home className="w-3.5 h-3.5" /><span>Home Hub</span></button>
+            <button onClick={() => onOpenChapterModal('Botany', 'practice')} className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${activeTab === 'assessment' && appMode === 'practice' ? 'bg-slate-800 text-white' : 'text-slate-300 hover:bg-slate-800'}`}><BookOpen className="w-3.5 h-3.5" /><span className="hidden md:inline">Practice Drill</span></button>
+            <button onClick={() => onOpenChapterModal('Botany', 'exam')} className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${activeTab === 'assessment' && appMode === 'exam' ? 'bg-emerald-600 text-white' : 'bg-indigo-600/20 text-indigo-300 hover:bg-indigo-600/30 border border-indigo-500/30'}`}><FileText className="w-3.5 h-3.5" /><span>15-Min Mock</span></button>
+            <button onClick={() => onNavigate('feedback')} className={tabBtn(activeTab === 'feedback')}><MessageSquare className="w-3.5 h-3.5" /><span>Suggestions</span></button>
+            <button onClick={onToggleDark} aria-label="Toggle dark mode" className="p-2.5 rounded-xl border border-slate-700 text-slate-300 hover:text-white transition cursor-pointer">{isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-400" />}</button>
+            <button onClick={onSignOut} aria-label="Sign out" className="p-2.5 rounded-xl border border-slate-700 text-slate-300 hover:text-rose-400 transition cursor-pointer"><LogOut className="w-4 h-4" /></button>
+          </nav>
         </div>
       </div>
     </header>
   );
-};
+}
+
+export function ExamTimerBar({ remaining, subject, topic, onSubmit }: { remaining: number; subject: string; topic: string; onSubmit: () => void }) {
+  return (
+    <div className="bg-gradient-to-r from-emerald-950 via-slate-900 to-teal-950 border-b-2 border-emerald-500/60 py-2.5 px-4 sticky top-16 md:top-20 z-30 shadow-lg">
+      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm font-semibold text-slate-200">
+        <div className="flex items-center gap-3">
+          <span className="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-3 py-1 rounded-full font-mono text-xs uppercase tracking-wider font-bold">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" /> NTA CBT EXAM LIVE
+          </span>
+          <span className="hidden sm:inline text-slate-300 font-medium">{subject} • {topic}</span>
+        </div>
+        <div className="flex items-center gap-4">
+          <div className={`flex items-center gap-2 border px-4 py-1.5 rounded-2xl font-mono font-black text-base tracking-widest shadow-inner ${remaining <= 60 ? 'bg-rose-600/20 border-rose-500/50 text-rose-300 animate-pulse' : 'bg-emerald-600/10 border-emerald-500/40 text-emerald-300'}`}>
+            <Clock className="w-4 h-4" />
+            <span>TIME REMAINING: {formatTime(remaining)}</span>
+          </div>
+          <button onClick={onSubmit} className="bg-rose-600 hover:bg-rose-500 text-white font-extrabold px-4 py-1.5 rounded-xl text-xs transition shadow-md cursor-pointer active:scale-95">Submit Exam Now</button>
+        </div>
+      </div>
+    </div>
+  );
+}
