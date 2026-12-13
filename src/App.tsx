@@ -118,15 +118,15 @@ function Portal({ user, isAdmin, auth }: { user: AppUser; isAdmin: boolean; auth
   };
 
   return (
-    <div className={`min-h-screen font-sans flex flex-col justify-between transition-colors ${isDark ? 'dark bg-slate-950 text-slate-100' : 'bg-slate-100/60 text-slate-900'}`}>
+    <div className={`min-h-screen w-full font-sans flex flex-col justify-between transition-colors ${isDark ? 'dark bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
       {config.maintenance && !isAdmin && (
-        <div className="bg-amber-600 text-slate-950 px-4 py-2 text-center text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 z-50">
-          <AlertTriangle className="w-4 h-4" /><span>Platform under scheduled maintenance. Some features may be unavailable.</span>
+        <div className="bg-amber-600 text-slate-950 px-3 py-2 text-center text-[11px] sm:text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 z-50">
+          <AlertTriangle className="w-4 h-4 shrink-0" /><span>Platform under scheduled maintenance. Some features may be unavailable.</span>
         </div>
       )}
       {config.announcement && !isAdmin && (
-        <div className="bg-indigo-600 text-white px-4 py-2.5 text-center text-xs font-bold flex items-center justify-center gap-2 z-50 shadow-md">
-          <Megaphone className="w-4 h-4" /><span><strong>Owner Announcement:</strong> {config.announcement}</span>
+        <div className="bg-indigo-600 text-white px-3 py-2.5 text-center text-[11px] sm:text-xs font-bold break-words flex items-center justify-center gap-2 z-50 shadow-md">
+          <Megaphone className="w-4 h-4 shrink-0" /><span className="min-w-0"><strong>Owner Announcement:</strong> {config.announcement}</span>
         </div>
       )}
       {isAdmin && <AdminBar name={user.name} onOpen={() => setIsAdminOpen(true)} />}
@@ -160,7 +160,7 @@ function Portal({ user, isAdmin, auth }: { user: AppUser; isAdmin: boolean; auth
         <ExamTimerBar remaining={quiz.examTimeRemaining} subject={quiz.currentSubject} topic={quiz.currentTopic} onSubmit={quiz.submitExam} />
       )}
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full overflow-x-hidden">
+      <main className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 flex-1 w-full min-w-0">
         {activeTab === 'dashboard' && (
           <Dashboard user={user} attempts={attempts} feedback={myFeedback} onOpenChapterModal={quiz.openChapterModal} />
         )}
@@ -186,10 +186,10 @@ function Portal({ user, isAdmin, auth }: { user: AppUser; isAdmin: boolean; auth
 
       <JsonExportModal quizSet={quiz.currentQuizSet} isOpen={quiz.isJsonModalOpen} onClose={() => quiz.setIsJsonModalOpen(false)} />
 
-      <footer className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-12 py-6 text-center text-xs text-slate-500 font-mono">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-2 font-semibold text-slate-700 dark:text-slate-300"><span className="w-2 h-2 rounded-full bg-emerald-500" /><span>© 2026 NEET Mastery Platform — Built by Sabari Meiyappan M (VIT Vellore). All platform rights reserved.</span></div>
-          <div className="text-slate-400">Complete NCERT Class 11 &amp; Class 12 Official Syllabus • Physics, Chemistry, Botany, Zoology</div>
+      <footer className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-8 sm:mt-12 py-5 sm:py-6 text-center text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 font-mono">
+        <div className="max-w-7xl mx-auto px-4 flex flex-col lg:flex-row items-center justify-between gap-3">
+          <div className="flex items-center gap-2 font-semibold text-slate-700 dark:text-slate-300"><span className="w-2 h-2 shrink-0 rounded-full bg-emerald-500" /><span>© 2026 NEET Mastery Platform — Built by Sabari Meiyappan M (VIT Vellore). All platform rights reserved.</span></div>
+          <div className="text-slate-500 dark:text-slate-400">Complete NCERT Class 11 &amp; Class 12 Official Syllabus • Physics, Chemistry, Botany, Zoology</div>
         </div>
       </footer>
     </div>
