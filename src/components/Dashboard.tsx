@@ -19,7 +19,7 @@ const step = 'w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-
 export function Dashboard({ user, attempts, feedback, onOpenChapterModal }: Props) {
   return (
     <div className="space-y-5 sm:space-y-7 min-w-0">
-      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-emerald-50 via-white to-teal-50 dark:from-[#0c162c] dark:via-[#091122] dark:to-[#060c18] border border-emerald-200 dark:border-slate-800 p-4 sm:p-8 text-slate-900 dark:text-white shadow-sm dark:shadow-xl">
+      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-emerald-50 dark:bg-slate-900 border border-emerald-200 dark:border-slate-800 p-4 sm:p-8 text-slate-900 dark:text-white shadow-sm dark:shadow-xl">
         <div className="absolute -right-10 -bottom-10 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="space-y-2 relative z-10">
           <div className="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold text-emerald-700 dark:text-emerald-300"><Sparkles className="w-3.5 h-3.5 shrink-0" /><span>NTA NEET-UG MERIT MISSION 2026</span></div>
@@ -74,7 +74,7 @@ export function Dashboard({ user, attempts, feedback, onOpenChapterModal }: Prop
             ))}
           </div>
 
-          <div className="p-4 sm:p-5 rounded-2xl bg-emerald-50 dark:bg-gradient-to-b dark:from-[#0a1222] dark:to-[#070d18] border border-emerald-200 dark:border-slate-700/80 text-slate-900 dark:text-white flex flex-col justify-between">
+          <div className="p-4 sm:p-5 rounded-2xl bg-emerald-50 dark:bg-slate-950 border border-emerald-200 dark:border-slate-700/80 text-slate-900 dark:text-white flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider mb-2"><Target className="w-4 h-4 shrink-0" /><span>Actionable NCERT Growth Plan</span></div>
               <h4 className="text-sm font-bold mb-3">How to eliminate these errors:</h4>
