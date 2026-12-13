@@ -155,7 +155,7 @@ export function AssessmentView({ quiz, goTo }: { quiz: QuizApi; goTo: (t: Tab) =
               </div>
 
               {showExplanation && (
-                <div className="mt-5 sm:mt-6 p-3 sm:p-5 rounded-2xl bg-emerald-50 dark:bg-[#091120] border border-emerald-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 shadow-sm dark:shadow-md">
+                <div className="mt-5 sm:mt-6 p-3 sm:p-5 rounded-2xl bg-emerald-500/10 border border-emerald-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 shadow-sm dark:shadow-md">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                     <div className="flex items-center gap-2"><BookOpen className="w-4 h-4 shrink-0 text-emerald-700 dark:text-emerald-400" /><span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Line-by-Line NCERT Explanation:</span></div>
                     {question.ncert_page && <span className="text-[11px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-500/20 border border-emerald-500/40 px-2.5 py-0.5 rounded-md font-mono">Exact Printed Page {question.ncert_page}</span>}
