@@ -77,13 +77,13 @@ export function MockRsvpPopup({ user, isAdmin, canShow }: { user: AppUser; isAdm
           <div role="dialog" aria-modal="true" className="w-full max-w-sm bg-slate-900 border border-slate-700 rounded-3xl p-6 text-center text-slate-100 shadow-2xl">
             <div className="text-3xl mb-2">🎄</div>
             <h2 className="text-lg font-extrabold">Special Mock Test – 27 Dec</h2>
-            <p className="text-sm text-slate-300 mt-2">2.00 pm to 5.15 pm. Test ezhuthureengala?</p>
+            <p className="text-sm text-slate-300 mt-2">2.00 pm to 5.15 pm. Will you be taking this test?</p>
             {error && <p className="text-xs text-rose-400 mt-2">{error}</p>}
             <div className="grid grid-cols-2 gap-2 mt-5">
-              <button disabled={busy} onClick={() => void answer(true)} className="py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold disabled:opacity-50 cursor-pointer">Yes, ezhuthuren</button>
-              <button disabled={busy} onClick={() => void answer(false)} className="py-3 rounded-xl bg-slate-800 text-slate-200 text-sm font-bold disabled:opacity-50 cursor-pointer">Illa</button>
+              <button disabled={busy} onClick={() => void answer(true)} className="py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold disabled:opacity-50 cursor-pointer">Yes, I will</button>
+              <button disabled={busy} onClick={() => void answer(false)} className="py-3 rounded-xl bg-slate-800 text-slate-200 text-sm font-bold disabled:opacity-50 cursor-pointer">No</button>
             </div>
-            <button onClick={() => setOpen(false)} className="mt-3 text-xs text-slate-400 underline cursor-pointer">Apram solren</button>
+            <button onClick={() => setOpen(false)} className="mt-3 text-xs text-slate-400 underline cursor-pointer">Ask me later</button>
           </div>
         </div>
       )}
