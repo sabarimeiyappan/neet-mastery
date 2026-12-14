@@ -9,6 +9,7 @@ import { Dashboard } from './components/Dashboard';
 import { FeedbackView } from './components/FeedbackView';
 import { ExamTimerBar, Header } from './components/Header';
 import { LoginScreen } from './components/LoginScreen';
+import { MockRsvpPopup } from './components/MockRsvpPopup';
 import { MotivationModal, Toast } from './components/Overlays';
 import { ScorecardModal } from './components/ScorecardModal';
 import { useAuth, type AuthApi } from './hooks/useAuth';
@@ -145,6 +146,7 @@ function Portal({ user, isAdmin, auth }: { user: AppUser; isAdmin: boolean; auth
         <MotivationModal quoteIndex={quiz.motivation.quoteIndex} onConfirm={quiz.confirmMotivation} onCancel={quiz.cancelMotivation} />
       )}
       <Toast toast={toast} />
+      <MockRsvpPopup user={user} isAdmin={isAdmin} canShow={activeTab === 'dashboard' && !quiz.chapterModal.open && !quiz.motivation.open} />
 
       <Header
         activeTab={activeTab}
