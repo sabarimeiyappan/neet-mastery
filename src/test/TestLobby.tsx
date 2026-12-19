@@ -62,9 +62,9 @@ export function TestLobby({ user, tw, onSignOut }: { user: AppUser; tw: TestWind
   return (
     <div className="min-h-dvh w-full text-slate-100 font-sans select-none relative overflow-x-hidden"
       style={{ background: 'radial-gradient(700px 520px at 85% 10%,rgba(16,185,129,.22),transparent 60%),radial-gradient(600px 460px at 0% 100%,rgba(212,166,74,.14),transparent 62%),#04070e' }}>
-      <header className="max-w-5xl mx-auto px-4 sm:px-6 pt-5 flex items-center justify-between gap-3">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-5 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <img src="/favicon.svg" alt="" className="w-10 h-10 shrink-0" />
+          <img src="/icon-192.png" alt="" className="w-10 h-10 shrink-0 rounded-xl" onError={(e) => { e.currentTarget.src = '/favicon-32.png'; }} />
           <div className="min-w-0">
             <div className="font-extrabold tracking-tight">NEET <span className="text-emerald-400">Mastery</span></div>
             <div className="text-[11px] text-slate-400 truncate">Full Mock Test • Secure exam mode</div>
@@ -73,7 +73,7 @@ export function TestLobby({ user, tw, onSignOut }: { user: AppUser; tw: TestWind
         <button onClick={onSignOut} className="shrink-0 flex items-center gap-1.5 text-xs font-bold text-slate-300 border border-white/15 rounded-xl px-3 py-2 hover:bg-white/5 cursor-pointer">
           <LogOut className="w-4 h-4" /><span className="hidden sm:inline">Sign out</span>
         </button>
-      </header>
+      </div>
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 pb-12">
         <section className="text-center pt-8 sm:pt-12">
