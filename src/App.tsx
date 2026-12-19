@@ -10,6 +10,8 @@ import { FeedbackView } from './components/FeedbackView';
 import { ExamTimerBar, Header } from './components/Header';
 import { LoginScreen } from './components/LoginScreen';
 import { MockRsvpPopup } from './components/MockRsvpPopup';
+import { useTestWindow } from './test/useTestWindow';
+import { TestLobby } from './test/TestLobby';
 import { MotivationModal, Toast } from './components/Overlays';
 import { ScorecardModal } from './components/ScorecardModal';
 import { useAuth, type AuthApi } from './hooks/useAuth';
@@ -55,6 +57,7 @@ function Portal({ user, isAdmin, auth }: { user: AppUser; isAdmin: boolean; auth
   const myFeedback = useMyFeedback(user.uid);
   const config = useAppConfig(true);
   usePresence(user.uid);
+  const tw = useTestWindow();
 
   const onExamSubmitted = useCallback(
     (r: ExamResult) => {
@@ -85,7 +88,7 @@ function Portal({ user, isAdmin, auth }: { user: AppUser; isAdmin: boolean; auth
   const quiz = useQuiz({ notify, goTo: setActiveTab, onExamSubmitted });
 
   // Sign out after an hour of inactivity (never while a timed exam is running).
-  useIdleTimeout(!quiz.isExamLive, IDLE_LOGOUT_MINUTES, () => {
+  useIdleTimeout(!quiz.isExamLive && tw.phase !== 'lobby' && tw.phase !== 'live', IDLE_LOGOUT_MINUTES, () => {
     notify('Signed out due to inactivity.', 'info');
     void auth.signOut();
   });
@@ -117,6 +120,11 @@ function Portal({ user, isAdmin, auth }: { user: AppUser; isAdmin: boolean; auth
     });
     if (!ok) notify('Please allow popups in your browser to download the PDF scorecard.', 'error');
   };
+
+  // Test day: the whole app is locked to the waiting room / exam.
+  if (tw.phase === 'lobby' || tw.phase === 'live') {
+    return <TestLobby user={user} tw={tw} onSignOut={() => void handleSignOut()} />;
+  }
 
   return (
     <div className={`min-h-screen w-full font-sans flex flex-col justify-between transition-colors ${isDark ? 'dark bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
