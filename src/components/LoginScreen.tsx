@@ -4,6 +4,7 @@ import {
   ShieldCheck, Stethoscope, User as UserIcon,
 } from 'lucide-react';
 import type { AuthApi } from '../hooks/useAuth';
+import { RegisterTestCard } from './RegisterTestCard';
 
 // text-base on phones stops iPhone from zooming in when an input is tapped.
 const inputCls =
@@ -134,6 +135,7 @@ export function LoginScreen({ auth }: { auth: AuthApi }) {
             <span className="font-mono text-slate-400">Secure Access</span>
           </div>
         </div>
+        <RegisterTestCard />
         <div className="mt-4 px-2 text-center text-[11px] sm:text-xs text-slate-500 font-mono">
           © 2026 NEET Mastery Platform — Built by Sabari Meiyappan M (VIT Vellore). All rights reserved.
         </div>

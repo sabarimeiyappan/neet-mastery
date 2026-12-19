@@ -12,6 +12,7 @@ export function MockRsvpPopup({ user, isAdmin, canShow }: { user: AppUser; isAdm
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [count, setCount] = useState<number | null>(null);
+  const [registered, setRegistered] = useState<number | null>(null);
 
   // Ask only students who have not answered yet
   useEffect(() => {
@@ -33,10 +34,14 @@ export function MockRsvpPopup({ user, isAdmin, canShow }: { user: AppUser; isAdm
     return () => { cancelled = true; window.clearTimeout(timer); };
   }, [user.uid]);
 
-  const loadCount = () =>
+  const loadCount = () => {
     getCountFromServer(query(collection(db, COLLECTION), where('attending', '==', true)))
       .then((s) => setCount(s.data().count))
       .catch(console.error);
+    getCountFromServer(collection(db, 'testRegistrations'))
+      .then((s) => setRegistered(s.data().count))
+      .catch(console.error);
+  };
 
   useEffect(() => { if (isAdmin) void loadCount(); }, [isAdmin]);
 
@@ -69,7 +74,7 @@ export function MockRsvpPopup({ user, isAdmin, canShow }: { user: AppUser; isAdm
     <>
       {isAdmin && canShow && (
         <button onClick={() => void loadCount()} className="fixed bottom-3 right-3 z-40 bg-emerald-600 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg cursor-pointer">
-          27 Dec: {count ?? '…'} joining ↻
+          27 Dec: {registered ?? '…'} registered • {count ?? '…'} joining ↻
         </button>
       )}
       {open && canShow && (
