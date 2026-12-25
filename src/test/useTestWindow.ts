@@ -88,7 +88,9 @@ export function useTestWindow() {
       const n = Date.now() + offset.current;
       const p = computePhase(winRef.current, n);
       setPhase(p);
-      if (p === 'lobby' || p === 'live') setNow(n); // re-render every second only while the test is on
+      const w = winRef.current;
+      // keep the clock running for 10 minutes after the end so late submissions can finish
+      if (p === 'lobby' || p === 'live' || (p === 'ended' && w && n < w.endAt + 10 * 60 * 1000)) setNow(n);
     };
     tick();
     const id = window.setInterval(tick, 1000);

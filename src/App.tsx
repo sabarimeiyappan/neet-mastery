@@ -12,6 +12,8 @@ import { LoginScreen } from './components/LoginScreen';
 import { MockRsvpPopup } from './components/MockRsvpPopup';
 import { useTestWindow } from './test/useTestWindow';
 import { TestLobby } from './test/TestLobby';
+import { ExamRoom } from './test/ExamRoom';
+import { TestStatusBanner } from './test/TestStatusBanner';
 import { MotivationModal, Toast } from './components/Overlays';
 import { ScorecardModal } from './components/ScorecardModal';
 import { useAuth, type AuthApi } from './hooks/useAuth';
@@ -58,6 +60,7 @@ function Portal({ user, isAdmin, auth }: { user: AppUser; isAdmin: boolean; auth
   const config = useAppConfig(true);
   usePresence(user.uid);
   const tw = useTestWindow();
+  const [examHold, setExamHold] = useState(false); // keeps the exam room open while an answer sheet is still being sent
 
   const onExamSubmitted = useCallback(
     (r: ExamResult) => {
@@ -122,8 +125,11 @@ function Portal({ user, isAdmin, auth }: { user: AppUser; isAdmin: boolean; auth
   };
 
   // Test day: the whole app is locked to the waiting room / exam.
-  if (tw.phase === 'lobby' || tw.phase === 'live') {
+  if (tw.phase === 'lobby') {
     return <TestLobby user={user} tw={tw} onSignOut={() => void handleSignOut()} />;
+  }
+  if (tw.phase === 'live' || examHold) {
+    return <ExamRoom user={user} tw={tw} onActive={setExamHold} onSignOut={() => void handleSignOut()} />;
   }
 
   return (
@@ -171,6 +177,7 @@ function Portal({ user, isAdmin, auth }: { user: AppUser; isAdmin: boolean; auth
       )}
 
       <main className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 flex-1 w-full min-w-0">
+        {activeTab === 'dashboard' && <TestStatusBanner user={user} tw={tw} />}
         {activeTab === 'dashboard' && (
           <Dashboard user={user} attempts={attempts} feedback={myFeedback} onOpenChapterModal={quiz.openChapterModal} />
         )}

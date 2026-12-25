@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+exam-secret/
+NEET_Mock_180_Questions*.csv
+*.csv
