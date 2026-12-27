@@ -177,7 +177,7 @@ function Portal({ user, isAdmin, auth }: { user: AppUser; isAdmin: boolean; auth
       )}
 
       <main className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 flex-1 w-full min-w-0">
-        {activeTab === 'dashboard' && <TestStatusBanner user={user} tw={tw} />}
+        {activeTab === 'dashboard' && <TestStatusBanner user={user} tw={tw} isAdmin={isAdmin} />}
         {activeTab === 'dashboard' && (
           <Dashboard user={user} attempts={attempts} feedback={myFeedback} onOpenChapterModal={quiz.openChapterModal} />
         )}

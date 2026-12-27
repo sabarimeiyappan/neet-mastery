@@ -6,6 +6,7 @@ import type { AppUser } from '../types/app';
 import type { TestWindowApi } from './useTestWindow';
 import { decryptPaper, fetchEncryptedPaper, type PaperQ } from './examPaper';
 import { useExamGuard } from './useExamGuard';
+import { deliverSubmission } from './scriptApi';
 
 const MAX_VIOLATIONS = 3;
 const SECTIONS = ['Physics', 'Chemistry', 'Botany', 'Zoology'];
@@ -138,6 +139,7 @@ export function ExamRoom({ user, tw, onActive, onSignOut }: {
       try {
         await setDoc(doc(db, 'testSubmissions', user.uid), payload);
         try { localStorage.setItem(doneKey, '1'); localStorage.removeItem(storeKey); } catch { /* ignore */ }
+        void deliverSubmission({ name: payload.name, email: payload.email, answers: payload.answers, violations: payload.violations, reason, startedAt: payload.startedAt });
         if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined);
         setStage('done');
         return;
