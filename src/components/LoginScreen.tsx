@@ -63,7 +63,7 @@ export function LoginScreen({ auth }: { auth: AuthApi }) {
               </div>
               {errorBox}
               <button type="submit" disabled={auth.busy} className={primaryBtn}>
-                <Lock className="w-4 h-4" /><span>Confirm &amp; Sign In</span>
+                <Lock className="w-4 h-4" /><span>Confirm & Sign In</span>
               </button>
             </form>
           ) : auth.linkSentTo ? (
@@ -136,9 +136,39 @@ export function LoginScreen({ auth }: { auth: AuthApi }) {
           </div>
         </div>
         <RegisterTestCard />
-        <div className="mt-4 px-2 text-center text-[11px] sm:text-xs text-slate-500 font-mono">
-          © 2026 NEET Mastery Platform — Built by Sabari Meiyappan M (VIT Vellore). All rights reserved.
-        </div>
+        <footer className="mt-4 px-2 text-center text-[11px] sm:text-xs text-slate-400 font-mono leading-relaxed">
+          <div>
+            © 2026 NEET Mastery Platform — Built by{' '}
+            <a
+              href="https://sabari-meiyappan-m.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-emerald-400 hover:text-emerald-300 underline"
+            >
+              Sabari Meiyappan M
+            </a>{' '}
+            (VIT Vellore). All rights reserved.
+          </div>
+          <div className="mt-1 flex items-center justify-center gap-2 text-slate-500">
+            <a
+              href="https://github.com/sabarimeiyappan"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-emerald-400 underline"
+            >
+              GitHub
+            </a>
+            <span>•</span>
+            <a
+              href="https://www.linkedin.com/in/sabari-meiyappan-m/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-emerald-400 underline"
+            >
+              LinkedIn
+            </a>
+          </div>
+        </footer>
       </div>
     </div>
   );

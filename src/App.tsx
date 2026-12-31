@@ -205,8 +205,42 @@ function Portal({ user, isAdmin, auth }: { user: AppUser; isAdmin: boolean; auth
 
       <footer className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-8 sm:mt-12 py-5 sm:py-6 text-center text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 font-mono">
         <div className="max-w-7xl mx-auto px-4 flex flex-col lg:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-2 font-semibold text-slate-700 dark:text-slate-300"><span className="w-2 h-2 shrink-0 rounded-full bg-emerald-500" /><span>© 2026 NEET Mastery Platform — Built by Sabari Meiyappan M (VIT Vellore). All platform rights reserved.</span></div>
-          <div className="text-slate-500 dark:text-slate-400">Complete NCERT Class 11 &amp; Class 12 Official Syllabus • Physics, Chemistry, Botany, Zoology</div>
+          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 font-semibold text-slate-700 dark:text-slate-300">
+            <span className="w-2 h-2 shrink-0 rounded-full bg-emerald-500" />
+            <span>
+              © 2026 NEET Mastery Platform — Built by{' '}
+              <a
+                href="https://sabari-meiyappan-m.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-indigo-600 dark:hover:text-indigo-400"
+              >
+                Sabari Meiyappan M
+              </a>{' '}
+              (VIT Vellore).
+            </span>
+            <span className="text-slate-400">|</span>
+            <a
+              href="https://github.com/sabarimeiyappan"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-indigo-600 dark:hover:text-indigo-400 underline"
+            >
+              GitHub
+            </a>
+            <span className="text-slate-400">•</span>
+            <a
+              href="https://www.linkedin.com/in/sabari-meiyappan-m/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-indigo-600 dark:hover:text-indigo-400 underline"
+            >
+              LinkedIn
+            </a>
+          </div>
+          <div className="text-slate-500 dark:text-slate-400">
+            Complete NCERT Class 11 & Class 12 Official Syllabus • Physics, Chemistry, Botany, Zoology
+          </div>
         </div>
       </footer>
     </div>
